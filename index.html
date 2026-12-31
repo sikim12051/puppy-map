@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https://tile.openstreetmap.org; style-src 'self' 'unsafe-inline'; script-src 'self'; object-src 'none'; base-uri 'none'">
+<title>강아지랑 어디갈까</title>
+<link rel="stylesheet" href="vendor/leaflet.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="web.css">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="강아지랑">
+<meta name="format-detection" content="telephone=no">
+<meta name="robots" content="noindex">
+<script src="vendor/leaflet.js" defer></script>
+<script src="campgrounds.js" defer></script>
+<script src="korea.js" defer></script>
+<script src="public-places.js" defer></script>
+<script src="outing-places.js" defer></script>
+<script src="tour-places.js" defer></script>
+<script src="places.js" defer></script>
+<script src="local.js" defer></script>
+<script src="puppymap.js" defer></script>
+<script src="app.js" defer></script>
+<script src="web.js" defer></script>
+</head>
+<body>
+<svg class="defs" aria-hidden="true"><defs>
+<g id="dog" stroke="#163d30" stroke-width="2.3" stroke-linejoin="round"><path fill="#ffb45c" d="M14 17Q-2 22 4 40Q9 47 18 36M48 17Q65 18 60 39Q56 47 45 36"/><path fill="#fffdf4" d="M11 31Q8 9 32 10Q54 8 53 31Q60 54 32 55Q5 55 11 31"/><path fill="#ffbb69" stroke="none" d="M33 12Q51 9 52 31Q43 40 37 31Z"/><g fill="#153e2e"><circle cx="22" cy="30" r="1.6"/><circle cx="42" cy="30" r="1.6"/><path d="M29 37Q32 35 35 37Q32 42 29 37"/></g><path fill="#f28b75" d="M28 43Q32 56 36 43"/><path fill="none" d="M24 41Q28 46 32 40Q36 46 40 41"/></g>
+<g id="scenery"><circle cx="112" cy="30" r="18" fill="#ffcd5e"/><path fill="#a3deae" d="M0 133L70 49Q79 40 105 72L150 46V133"/><path fill="#61c48a" d="M0 133Q90 71 150 90V133"/><path fill="#268458" d="M122 99l13-42 14 42M18 102l10-36 12 36"/><path fill="#fba84a" d="M43 142Q47 88 82 89Q117 91 120 144"/><use href="#dog" transform="translate(26 21) scale(1.65) rotate(8 32 32)"/></g>
+</defs></svg>
+
+<main data-view="map">
+  <header id="search-header">
+    <div class="brand"><svg class="logo" aria-hidden="true" viewBox="0 0 64 64"><use href="#dog"/></svg><h1>강아지랑 어디갈까</h1>
+      <button id="open-saved" class="round" aria-label="저장한 장소" data-icon="heart"></button>
+    </div>
+    <form id="search">
+      <button type="submit" aria-label="검색" data-icon="search"></button>
+      <input id="query" type="search" aria-label="지역 또는 장소" placeholder="지역이나 장소를 검색해 보세요" autocomplete="off">
+      <button id="filters" type="button" aria-label="지역과 동반 조건 필터" data-icon="filter"></button>
+    </form>
+    <div id="categories" role="group" aria-label="장소 종류"></div>
+    <div id="local-status" role="status" hidden></div>
+  </header>
+  <header id="page-header" class="bar" hidden>
+    <button id="page-back" class="round" aria-label="지도로 돌아가기" data-icon="back"></button>
+    <h2 id="page-title"></h2>
+    <button id="page-info" class="round" aria-label="이용 안내" data-icon="info"></button>
+  </header>
+  <section id="surface" aria-label="장소 지도">
+    <div id="map"></div>
+    <div id="tools">
+      <button id="region" data-icon="pin"><span id="scope">전국</span>⌄</button>
+      <button id="area">이곳 재검색</button>
+      <button id="open-list" data-icon="list"><span id="list-label">목록</span></button>
+      <div id="map-side">
+        <button id="locate" data-icon="locate" aria-label="내 위치"></button>
+        <div id="zoom"><button id="zoom-in" aria-label="확대">+</button><button id="zoom-out" aria-label="축소">−</button></div>
+      </div>
+    </div>
+  </section>
+  <section id="results">
+    <button id="handle" class="handle" aria-controls="cards"></button>
+    <div class="heading"><h2 id="count" aria-live="polite"></h2>
+      <button id="toggle" data-icon="map">지도 보기</button>
+    </div>
+    <div id="cards"></div>
+    <div id="more-sources">
+      <button id="naver-search"><b>N</b> 지역 검색</button>
+      <button id="open-puppy"><b>N</b> 강아지도 추천<span data-icon="right"></span></button>
+    </div>
+  </section>
+  <nav aria-label="하단 메뉴">
+    <button data-view="map" data-icon="map">지도</button>
+    <button data-view="puppy" data-icon="park">강아지도</button>
+    <button data-view="saved" data-icon="heart">저장</button>
+    <button data-view="info" data-icon="info">이용 안내</button>
+  </nav>
+</main>
+<dialog id="detail" aria-labelledby="detail-title">
+  <div class="bar"><button id="close-detail" class="round" aria-label="돌아가기" data-icon="back"></button><h2>장소 상세</h2><span id="detail-heart"></span></div>
+  <div id="detail-content"></div>
+  <div id="detail-actions"></div>
+</dialog>
+<dialog id="options">
+  <form id="region-form">
+    <h2>지역과 동반 조건</h2>
+    <label>시·도<select id="province"><option value="">전국</option></select></label>
+    <label>시·군·구<select id="district"></select></label>
+    <label class="check"><input type="checkbox" id="verified"> 동반 조건이 확인된 장소만</label>
+    <div class="actions"><button type="button" id="reset">전국 초기화</button><button type="submit" class="primary">적용하기</button></div>
+    <button type="button" id="cancel">닫기</button>
+  </form>
+</dialog>
+<div id="toast" role="status" hidden></div>
+</body></html>
